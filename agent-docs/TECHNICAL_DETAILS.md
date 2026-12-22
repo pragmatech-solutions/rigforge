@@ -13,4 +13,5 @@ Make sure the build happens before responding back.
 - The WhatsApp number is the `NEXT_PUBLIC_WHATSAPP_NUMBER` environment variable. Do not commit it.
 - Product photos are free-licence photos from Pexels, in `public/products` and mapped in `common/constants/product-photos.ts`. The file name is the Pexels photo number. Do not add photos from other stores or manufacturers without written permission.
 - Colours are the variables in `app/globals.css`, with a light and a `.dark` set. Use those names instead of fixed colours so both themes keep working.
-- Search engines are told not to index the site, because it is a demo.
+- Every page sets its title, description, canonical link and link preview through `common/utils/create-page-metadata.function.ts`. Keep titles under about 60 characters.
+- Search engines are told not to index the site unless `ALLOW_SEARCH_INDEXING` is `true`, because it is a demo with made-up prices.

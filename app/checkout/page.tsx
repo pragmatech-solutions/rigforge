@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/common/utils/create-page-metadata.function';
 import { CheckoutForm } from '@/checkout/frontend/checkout-form';
 import { PageHeading } from '@/common/components/page-heading';
 
-export const metadata: Metadata = { title: 'Checkout' };
+export const metadata: Metadata = createPageMetadata({
+	title: 'Checkout',
+	description: 'Enter delivery details and place your demo order.',
+	path: '/checkout',
+	isHiddenFromSearch: true,
+});
 
 export default function CheckoutPage() {
 	return (

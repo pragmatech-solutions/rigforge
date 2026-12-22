@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/common/utils/create-page-metadata.function';
 import { notFound } from 'next/navigation';
 import { PageHeading } from '@/common/components/page-heading';
 import { getPolicy, policySlugs } from '@/content/backend/get-policy';
@@ -12,7 +13,16 @@ export function generateStaticParams() {
 export async function generateMetadata({
 	params,
 }: PolicyPageProps): Promise<Metadata> {
-	return { title: getPolicy((await params).policy)?.title };
+	const { policy: slug } = await params;
+	const policy = getPolicy(slug);
+
+	return policy
+		? createPageMetadata({
+				title: `${policy.title} Policy`,
+				description: policy.paragraphs[0],
+				path: `/policies/${slug}`,
+			})
+		: {};
 }
 
 export default async function PolicyPage({ params }: PolicyPageProps) {

@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/common/utils/create-page-metadata.function';
 import { PageHeading } from '@/common/components/page-heading';
 import { STORE_NAME } from '@/common/constants/store';
 
-export const metadata: Metadata = { title: 'About' };
+export const metadata: Metadata = createPageMetadata({
+	title: 'About the Store',
+	description:
+		'RigForge is a working demonstration of an online PC store with a parts builder, configurable PCs and a full checkout.',
+	path: '/about',
+});
 
 export default function AboutPage() {
 	return (
