@@ -20,7 +20,7 @@ export function PrebuiltCard({ prebuilt }: { prebuilt: Product }) {
 
 	return (
 		<article className="flex flex-col rounded-xl border bg-card p-3">
-			<ProductImage category="prebuilts" seed={prebuilt.slug} />
+			<ProductImage category="prebuilts" slug={prebuilt.slug} />
 			<div className="@container flex flex-1 flex-col gap-3 p-1 pt-4">
 				<h2 className="heading text-xl">
 					<Link

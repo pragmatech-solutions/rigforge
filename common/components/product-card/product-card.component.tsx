@@ -7,7 +7,7 @@ import type { Product } from '@/common/types/product.type';
 export function ProductCard({ product }: { product: Product }) {
 	return (
 		<article className="group relative flex flex-col rounded-xl border bg-card p-3 transition-colors hover:border-primary/50">
-			<ProductImage category={product.category} seed={product.slug} />
+			<ProductImage category={product.category} slug={product.slug} />
 			<div className="flex flex-1 flex-col gap-1 px-1 pt-3 pb-3">
 				<h3 className="leading-snug font-semibold">
 					<Link
