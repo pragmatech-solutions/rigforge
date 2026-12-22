@@ -12,4 +12,5 @@ Make sure the build happens before responding back.
 - Order totals are recalculated from the catalogue in `checkout/backend/create-order`. Prices sent by a browser are never trusted.
 - The WhatsApp number is the `NEXT_PUBLIC_WHATSAPP_NUMBER` environment variable. Do not commit it.
 - Product pictures are original SVG drawings in `common/components/product-image`. Do not add manufacturers' photos.
+- Colours are the variables in `app/globals.css`, with a light and a `.dark` set. Use those names instead of fixed colours so both themes keep working.
 - Search engines are told not to index the site, because it is a demo.

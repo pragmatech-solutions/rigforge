@@ -11,10 +11,10 @@ const illustrations = {
 };
 
 const backdrops = [
-	'bg-[#E3EEE8]',
-	'bg-[#F6E9DE]',
-	'bg-[#E4EAF1]',
-	'bg-[#EDEBDD]',
+	'bg-[#E3EEE8] dark:bg-[#8FA99C]',
+	'bg-[#F6E9DE] dark:bg-[#BBA08A]',
+	'bg-[#E4EAF1] dark:bg-[#93A3B5]',
+	'bg-[#EDEBDD] dark:bg-[#A9A78E]',
 ];
 
 type ProductImageProps = {

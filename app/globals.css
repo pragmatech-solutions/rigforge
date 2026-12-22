@@ -2,6 +2,8 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+@custom-variant dark (&:is(.dark *));
+
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -54,6 +56,31 @@
 	--input: #aebdb5;
 	--ring: #0b5c45;
 	--radius: 0.5rem;
+}
+
+/* The same board with the lights off. */
+.dark {
+	color-scheme: dark;
+	--ink: #0a1f17;
+	--copper: #f0a070;
+	--background: #0e1613;
+	--foreground: #e6efea;
+	--card: #15201b;
+	--card-foreground: #e6efea;
+	--popover: #1a2721;
+	--popover-foreground: #e6efea;
+	--primary: #6fcfa8;
+	--primary-foreground: #06251a;
+	--secondary: #21362d;
+	--secondary-foreground: #c9ecdc;
+	--muted: #1c2924;
+	--muted-foreground: #a3b5ac;
+	--accent: #14231d;
+	--accent-foreground: #c9ecdc;
+	--destructive: #ff9a90;
+	--border: #2a3a33;
+	--input: #4a5f55;
+	--ring: #6fcfa8;
 }
 
 @layer base {

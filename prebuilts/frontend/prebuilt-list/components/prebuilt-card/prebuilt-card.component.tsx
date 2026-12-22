@@ -35,7 +35,7 @@ export function PrebuiltCard({ prebuilt }: { prebuilt: Product }) {
 						<li key={label}>{value}</li>
 					))}
 				</ul>
-				<div className="grid grid-cols-2 gap-2">
+				<div className="grid gap-2 min-[420px]:grid-cols-2">
 					{(prebuilt.options ?? []).map((option) => (
 						<OptionSelect
 							key={option.id}
