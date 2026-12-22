@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/common/utils/create-page-metadata.function';
 import {
 	ProductListing,
 	type RawSearchParams,
 } from '@/catalogue/frontend/product-listing';
 import { PageHeading } from '@/common/components/page-heading';
 
-export const metadata: Metadata = { title: 'Deals' };
+export const metadata: Metadata = createPageMetadata({
+	title: 'PC Parts & Gaming Deals in Pakistan',
+	description:
+		'Discounts on graphics cards, monitors, prebuilt PCs and gaming gear. Sort by the biggest saving or filter by brand and price.',
+	path: '/sale',
+});
 
 type SalePageProps = { searchParams: Promise<RawSearchParams> };
 

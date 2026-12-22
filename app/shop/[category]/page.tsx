@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/common/utils/create-page-metadata.function';
+import { categoryMetadata } from '@/common/constants/category-metadata';
 import { notFound } from 'next/navigation';
 import {
 	ProductListing,
 	type RawSearchParams,
 } from '@/catalogue/frontend/product-listing';
 import { PageHeading } from '@/common/components/page-heading';
+import { categoryPhotos } from '@/common/constants/product-photos';
 import { findCategory } from '@/common/constants/categories';
 
 type CategoryPageProps = {
@@ -15,7 +18,18 @@ type CategoryPageProps = {
 export async function generateMetadata({
 	params,
 }: CategoryPageProps): Promise<Metadata> {
-	return { title: findCategory((await params).category)?.label };
+	const category = findCategory((await params).category);
+
+	if (!category) {
+		return {};
+	}
+
+	return createPageMetadata({
+		...categoryMetadata[category.slug],
+		path:
+			category.slug === 'prebuilts' ? '/prebuilts' : `/shop/${category.slug}`,
+		imagePath: `/products/${categoryPhotos[category.slug]}.webp`,
+	});
 }
 
 export default async function CategoryPage({

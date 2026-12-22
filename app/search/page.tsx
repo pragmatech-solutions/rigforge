@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/common/utils/create-page-metadata.function';
 import {
 	ProductListing,
 	type RawSearchParams,
 } from '@/catalogue/frontend/product-listing';
 import { PageHeading } from '@/common/components/page-heading';
 
-export const metadata: Metadata = { title: 'Search' };
+export const metadata: Metadata = createPageMetadata({
+	title: 'Search Products',
+	description:
+		'Search PC parts, prebuilt PCs and gaming gear by name, brand or specification.',
+	path: '/search',
+	isHiddenFromSearch: true,
+});
 
 type SearchPageProps = { searchParams: Promise<RawSearchParams> };
 

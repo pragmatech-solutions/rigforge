@@ -8,3 +8,10 @@ export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '';
 
 export const FREE_DELIVERY_THRESHOLD = 100000;
 export const DELIVERY_CHARGE = 1500;
+
+export const SITE_URL =
+	process.env.NEXT_PUBLIC_SITE_URL || 'https://rigforge-iota.vercel.app';
+
+/** Off for the demo. Pages hidden on purpose stay hidden either way. */
+export const IS_SEARCH_INDEXING_ALLOWED =
+	process.env.ALLOW_SEARCH_INDEXING === 'true';

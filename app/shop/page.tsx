@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/common/utils/create-page-metadata.function';
 import { listCategories } from '@/catalogue/backend/list-categories';
 import { CategoryGrid } from '@/catalogue/frontend/category-grid';
 import { PageHeading } from '@/common/components/page-heading';
 
-export const metadata: Metadata = { title: 'Shop by category' };
+export const metadata: Metadata = createPageMetadata({
+	title: 'PC Parts & Gaming Gear in Pakistan',
+	description:
+		'Browse processors, graphics cards, motherboards, memory, storage, monitors, laptops and consoles by category.',
+	path: '/shop',
+});
 
 export default function ShopPage() {
 	return (
