@@ -28,7 +28,7 @@ export function CartDrawer() {
 				>
 					<ShoppingCart className="size-5" />
 					{itemCount > 0 ? (
-						<span className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-copper px-1 text-xs font-bold text-white tabular-nums">
+						<span className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-copper px-1 text-xs font-bold text-background tabular-nums">
 							{itemCount}
 						</span>
 					) : null}

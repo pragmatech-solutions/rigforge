@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense, type ReactNode } from 'react';
 import '@fontsource-variable/archivo/wdth.css';
+import { applySavedThemeScript } from '@/common/components/theme-toggle';
 import { SiteFooter } from '@/common/components/site-footer';
 import { SiteHeader } from '@/common/components/site-header';
 import { WhatsappBubble } from '@/common/components/whatsapp-bubble';
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
-		<html lang="en">
+		<html lang="en" suppressHydrationWarning>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: applySavedThemeScript }} />
+			</head>
 			<body className="flex min-h-screen flex-col antialiased">
 				<a
 					href="#content"

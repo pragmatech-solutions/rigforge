@@ -21,7 +21,7 @@ export function PrebuiltCard({ prebuilt }: { prebuilt: Product }) {
 	return (
 		<article className="flex flex-col rounded-xl border bg-card p-3">
 			<ProductImage category="prebuilts" seed={prebuilt.slug} />
-			<div className="flex flex-1 flex-col gap-3 p-1 pt-4">
+			<div className="@container flex flex-1 flex-col gap-3 p-1 pt-4">
 				<h2 className="heading text-xl">
 					<Link
 						href={`/product/${prebuilt.slug}`}
@@ -35,7 +35,7 @@ export function PrebuiltCard({ prebuilt }: { prebuilt: Product }) {
 						<li key={label}>{value}</li>
 					))}
 				</ul>
-				<div className="grid grid-cols-2 gap-2">
+				<div className="grid gap-2 @min-[20.5rem]:grid-cols-2">
 					{(prebuilt.options ?? []).map((option) => (
 						<OptionSelect
 							key={option.id}

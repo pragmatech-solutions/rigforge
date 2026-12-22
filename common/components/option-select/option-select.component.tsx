@@ -34,7 +34,7 @@ export function OptionSelect({
 			<Select value={value} onValueChange={onChange}>
 				<SelectTrigger
 					id={fieldId}
-					className="h-11! w-full rounded-lg border border-input bg-background px-3"
+					className="h-11! w-full rounded-lg border border-input bg-background px-3 text-left text-sm"
 				>
 					<SelectValue />
 				</SelectTrigger>

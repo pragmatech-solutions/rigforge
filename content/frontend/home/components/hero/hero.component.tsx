@@ -34,7 +34,7 @@ export function Hero() {
 				<div className="relative">
 					<ProductImage
 						category="prebuilts"
-						className="rounded-2xl bg-[#CFE2D8]"
+						className="rounded-2xl bg-[#CFE2D8] dark:bg-[#7F9C8E]"
 					/>
 					<ul className="mt-3 grid gap-x-4 gap-y-2 rounded-xl border bg-background p-4 text-sm font-medium sm:absolute sm:right-4 sm:bottom-4 sm:mt-0 sm:w-64">
 						{checkedFacts.map((fact) => (
