@@ -11,6 +11,7 @@
 7. Demo account: register, log in, log out
 8. Dark mode: follows the device until the visitor uses the header toggle
 9. Content: home, about, contact, warranty, shipping, returns
+10. WebMCP: AI agents in the browser can search, read products, build a PC, manage the cart and open pages. They cannot place an order
 
 ## NOT INCLUDED
 

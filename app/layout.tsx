@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Suspense, type ReactNode } from 'react';
 import '@fontsource-variable/archivo/wdth.css';
 import { applySavedThemeScript } from '@/common/components/theme-toggle';
+import { AgentTools } from '@/agent-tools/frontend/agent-tools';
 import { SiteFooter } from '@/common/components/site-footer';
 import { SiteHeader } from '@/common/components/site-header';
 import { WhatsappBubble } from '@/common/components/whatsapp-bubble';
@@ -10,6 +11,7 @@ import {
 	SITE_URL,
 	STORE_NAME,
 	STORE_TAGLINE,
+	WEBMCP_ORIGIN_TRIAL_TOKEN,
 } from '@/common/constants/store';
 import './globals.css';
 
@@ -40,6 +42,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 		<html lang="en" suppressHydrationWarning>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: applySavedThemeScript }} />
+				{WEBMCP_ORIGIN_TRIAL_TOKEN ? (
+					<meta httpEquiv="origin-trial" content={WEBMCP_ORIGIN_TRIAL_TOKEN} />
+				) : null}
 			</head>
 			<body className="flex min-h-screen flex-col antialiased">
 				<a
@@ -56,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				</main>
 				<SiteFooter />
 				<WhatsappBubble />
+				<AgentTools />
 			</body>
 		</html>
 	);

@@ -28,6 +28,7 @@ By domain module, not by framework layer. `app/` only does routing.
 | `pc-builder`       | Step-by-step builder and compatibility checks   |
 | `cart`, `checkout` | Cart drawer, order creation, confirmation       |
 | `auth`             | Demo account kept in the browser                |
+| `agent-tools`      | WebMCP tools for AI agents                      |
 | `content`          | Home, contact, policies                         |
 | `common`           | Shared components, constants, types and helpers |
 

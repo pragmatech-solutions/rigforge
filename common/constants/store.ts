@@ -15,3 +15,6 @@ export const SITE_URL =
 /** Off for the demo. Pages hidden on purpose stay hidden either way. */
 export const IS_SEARCH_INDEXING_ALLOWED =
 	process.env.ALLOW_SEARCH_INDEXING === 'true';
+
+/** Turns WebMCP on for ordinary Chrome visitors during Chrome's trial. */
+export const WEBMCP_ORIGIN_TRIAL_TOKEN = process.env.WEBMCP_ORIGIN_TRIAL_TOKEN;
