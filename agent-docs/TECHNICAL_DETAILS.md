@@ -1,0 +1,15 @@
+This project is developed in next.js. It has no database.
+Yarn is used as the package manager, only use yarn for package management
+Frontend design library is shadcn. And no other library for ui is to be added.
+Husky is set up for git hooks
+Auto formatting of code is done to remove the headache of formatting from AI, plus keeps the code clean and no whitespace incompatability.
+Make sure the build happens before responding back.
+
+## Where things are kept
+
+- Cart, saved build, demo account, reviews and past orders are in the visitor's localStorage, through `common/utils/browser-store`.
+- Catalogue filters are in the address bar, so a filtered page can be shared.
+- Order totals are recalculated from the catalogue in `checkout/backend/create-order`. Prices sent by a browser are never trusted.
+- The WhatsApp number is the `NEXT_PUBLIC_WHATSAPP_NUMBER` environment variable. Do not commit it.
+- Product pictures are original SVG drawings in `common/components/product-image`. Do not add manufacturers' photos.
+- Search engines are told not to index the site, because it is a demo.
