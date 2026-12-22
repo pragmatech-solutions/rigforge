@@ -14,4 +14,5 @@ Make sure the build happens before responding back.
 - Product photos are free-licence photos from Pexels, in `public/products` and mapped in `common/constants/product-photos.ts`. The file name is the Pexels photo number. Do not add photos from other stores or manufacturers without written permission.
 - Colours are the variables in `app/globals.css`, with a light and a `.dark` set. Use those names instead of fixed colours so both themes keep working.
 - Every page sets its title, description, canonical link and link preview through `common/utils/create-page-metadata.function.ts`. Keep titles under about 60 characters.
+- WebMCP tools are in `agent-tools/frontend/agent-tools`. The API is a draft that changes often: only `tool-registry.function.ts` should know the browser's version of it. Tools reuse the same functions as the pages. Never add a tool that places an order or sends personal details.
 - Search engines are told not to index the site unless `ALLOW_SEARCH_INDEXING` is `true`, because it is a demo with made-up prices.

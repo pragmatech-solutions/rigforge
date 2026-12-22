@@ -3,18 +3,13 @@
 import { useRef, useState } from 'react';
 import { useCart } from '@/cart/frontend/cart-store';
 import type { Product } from '@/common/types/product.type';
-import {
-	createBrowserStore,
-	useBrowserStore,
-} from '@/common/utils/browser-store';
+import { useBrowserStore } from '@/common/utils/browser-store';
 import type {
 	BuilderStep,
 	BuilderStepId,
 } from '@/pc-builder/backend/list-parts';
-import type { SavedBuild } from './builder.type';
+import { buildStore, saveParts } from './build-store.function';
 import { resolveParts, selectPart } from './select-part.function';
-
-const buildStore = createBrowserStore<SavedBuild>('rigforge.build', {});
 
 export function useBuilder(steps: BuilderStep[]) {
 	const { addToCart } = useCart();
@@ -33,11 +28,7 @@ export function useBuilder(steps: BuilderStep[]) {
 	function choosePart(stepId: BuilderStepId, part: Product) {
 		const { keptParts, removedParts } = selectPart(steps, parts, stepId, part);
 
-		buildStore.setValue(
-			Object.fromEntries(
-				Object.entries(keptParts).map(([id, kept]) => [id, kept.slug]),
-			),
-		);
+		saveParts(keptParts);
 		setNotice(
 			removedParts.length > 0
 				? `Removed ${removedParts.map(({ name }) => name).join(' and ')}: no longer fits this build.`
