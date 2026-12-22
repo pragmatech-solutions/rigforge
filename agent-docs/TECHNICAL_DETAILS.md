@@ -11,6 +11,6 @@ Make sure the build happens before responding back.
 - Catalogue filters are in the address bar, so a filtered page can be shared.
 - Order totals are recalculated from the catalogue in `checkout/backend/create-order`. Prices sent by a browser are never trusted.
 - The WhatsApp number is the `NEXT_PUBLIC_WHATSAPP_NUMBER` environment variable. Do not commit it.
-- Product pictures are original SVG drawings in `common/components/product-image`. Do not add manufacturers' photos.
+- Product photos are free-licence photos from Pexels, in `public/products` and mapped in `common/constants/product-photos.ts`. The file name is the Pexels photo number. Do not add photos from other stores or manufacturers without written permission.
 - Colours are the variables in `app/globals.css`, with a light and a `.dark` set. Use those names instead of fixed colours so both themes keep working.
 - Search engines are told not to index the site, because it is a demo.

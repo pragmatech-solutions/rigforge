@@ -1,60 +1,46 @@
+import Image from 'next/image';
 import type { CategorySlug } from '@/common/constants/categories';
+import {
+	categoryPhotos,
+	productPhotos,
+} from '@/common/constants/product-photos';
 import { cn } from '@/lib/utils';
-import { coreIllustrations } from './components/core-illustrations.component';
-import { deviceIllustrations } from './components/device-illustrations.component';
-import { housingIllustrations } from './components/housing-illustrations.component';
-
-const illustrations = {
-	...coreIllustrations,
-	...housingIllustrations,
-	...deviceIllustrations,
-};
-
-const backdrops = [
-	'bg-[#E3EEE8] dark:bg-[#8FA99C]',
-	'bg-[#F6E9DE] dark:bg-[#BBA08A]',
-	'bg-[#E4EAF1] dark:bg-[#93A3B5]',
-	'bg-[#EDEBDD] dark:bg-[#A9A78E]',
-];
 
 type ProductImageProps = {
 	category: CategorySlug;
-	/** Any text: the same seed always gets the same backdrop colour. */
-	seed?: string;
+	/** Product slug. Without one, the category's own photo is shown. */
+	slug?: string;
+	/** How wide the photo is on screen, so phones load a smaller file. */
+	sizes?: string;
+	isPriority?: boolean;
 	className?: string;
 };
 
-/** Original line art per category, standing in for product photography. */
+/** Decorative: the product name is always written next to the photo. */
 export function ProductImage({
 	category,
-	seed = category,
+	slug,
+	sizes = '(min-width: 1024px) 25vw, 50vw',
+	isPriority = false,
 	className,
 }: ProductImageProps) {
-	const seedNumber = [...seed].reduce(
-		(total, letter) => total + letter.charCodeAt(0),
-		0,
-	);
+	const photo = (slug && productPhotos[slug]) || categoryPhotos[category];
 
 	return (
 		<div
-			aria-hidden="true"
 			className={cn(
-				'flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg',
-				backdrops[seedNumber % backdrops.length],
+				'relative aspect-[4/3] overflow-hidden rounded-lg bg-muted',
 				className,
 			)}
 		>
-			<svg
-				viewBox="0 0 200 150"
-				className="h-full w-full"
-				fill="none"
-				stroke="#17352B"
-				strokeWidth="2.5"
-				strokeLinejoin="round"
-				strokeLinecap="round"
-			>
-				{illustrations[category]}
-			</svg>
+			<Image
+				src={`/products/${photo}.webp`}
+				alt=""
+				fill
+				sizes={sizes}
+				preload={isPriority}
+				className="object-cover"
+			/>
 		</div>
 	);
 }

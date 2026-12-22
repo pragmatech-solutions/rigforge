@@ -13,7 +13,8 @@ export function CartLineItem({ line }: { line: CartLine }) {
 		<li className="flex gap-3 py-4">
 			<ProductImage
 				category={line.category}
-				seed={line.slug}
+				slug={line.slug}
+				sizes="80px"
 				className="h-16 w-20 shrink-0"
 			/>
 			<div className="min-w-0 flex-1">

@@ -55,7 +55,8 @@ export function SiteFooter() {
 			</div>
 			<p className="page-width border-t border-white/15 py-5 text-xs">
 				This is a demonstration site. Product names belong to their owners and
-				all prices are made up.
+				all prices are made up. Photos from Pexels show the type of product, not
+				the exact model.
 			</p>
 		</footer>
 	);

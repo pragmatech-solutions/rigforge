@@ -25,7 +25,9 @@ export function ProductDetails({ product }: { product: Product }) {
 		<div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
 			<ProductImage
 				category={product.category}
-				seed={product.slug}
+				slug={product.slug}
+				isPriority
+				sizes="(min-width: 1024px) 50vw, 100vw"
 				className="rounded-2xl lg:sticky lg:top-36 lg:self-start"
 			/>
 			<div>
@@ -79,6 +81,10 @@ export function ProductDetails({ product }: { product: Product }) {
 				</div>
 				<h2 className="mt-10 mb-3 text-xl font-bold">Specifications</h2>
 				<SpecificationTable specifications={specifications} />
+				<p className="mt-3 text-sm text-muted-foreground">
+					The photo shows this type of product. The exact model may look
+					different.
+				</p>
 			</div>
 		</div>
 	);

@@ -29,7 +29,8 @@ export function PartRow({
 		>
 			<ProductImage
 				category={part.category}
-				seed={part.slug}
+				slug={part.slug}
+				sizes="80px"
 				className={cn('w-16 shrink-0 sm:w-20', conflict && 'opacity-50')}
 			/>
 			<span className="min-w-0 flex-1">
